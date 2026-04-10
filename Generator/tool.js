@@ -14,7 +14,7 @@ const CATEGORY_RULES = {
     return `/${lang}/blogs-${lang}/${slug}/`;
   },
 
-  "recruitcrm-exclusive": (lang, slug) => {
+  "": (lang, slug) => {
     if (lang === "eng") return `${slug}/`;
     return `${slug}/`;
   },
