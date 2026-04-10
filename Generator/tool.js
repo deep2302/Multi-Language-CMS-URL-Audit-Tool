@@ -3,8 +3,8 @@ const path = require("path");
 const axios = require("axios");
 const { createObjectCsvWriter } = require("csv-writer");
 
-const BASE_DOMAIN = "https://recruitcrm.io";
-const BASE_API = "https://recruitcrm.io/wp-json/wp/v2";
+const BASE_DOMAIN = "";
+const BASE_API = "";
 
 const LANGUAGES = ["eng", "es", "it", "fr", "de", "nl", "ja", "pt-br", "zh-hans"];
 
@@ -15,18 +15,18 @@ const CATEGORY_RULES = {
   },
 
   "recruitcrm-exclusive": (lang, slug) => {
-    if (lang === "eng") return `/blogs/recruitcrm-exclusives/${slug}/`;
-    return `/${lang}/blogs/recruitcrm-exclusive/${slug}/`;
+    if (lang === "eng") return `${slug}/`;
+    return `${slug}/`;
   },
 
   case_studies: (lang, slug) => {
-    if (lang === "eng") return `/blogs/case_studies/${slug}/`;
-    return `/${lang}/blogs/case_studies/${slug}/`;
+    if (lang === "eng") return `{slug}/`;
+    return `{slug}/`;
   },
 
   "expert-corner": (lang, slug) => {
     if (lang !== "eng") return null; // only English
-    return `/blogs/experts-corner/${slug}/`;
+    return `{slug}/`;
   }
 };
 
